@@ -11,6 +11,10 @@ export default defineConfig({
   adapter: node({
     mode: 'standalone',
   }),
+  server: {
+    host: '0.0.0.0',
+    port: parseInt(process.env.PORT || '8080'),
+  },
   vite: {
     plugins: [tailwindcss()],
   },
