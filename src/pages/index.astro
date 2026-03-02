@@ -1,17 +1,315 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import WhyUs from '../components/WhyUs.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LocationCard from '../components/LocationCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import WebSiteSchema from '../components/schemas/WebSiteSchema.astro';
+import LocalBusinessSchema from '../components/schemas/LocalBusinessSchema.astro';
+import FAQSchema from '../components/schemas/FAQSchema.astro';
+import { siteConfig } from '../data/site-config';
 
+const homepageFAQs = [
+  {
+    question: 'What types of training does Gecko Programmes offer?',
+    answer: 'We deliver eight core programmes spanning corporate training, government-funded skills support, workforce development, virtual and face-to-face delivery, Erasmus+ project management, international mobilities, and community sector development. Each programme is tailored rather than off-the-shelf.',
+  },
+  {
+    question: 'Is your training funded or do I have to pay?',
+    answer: 'Funding may be available for British Citizens living in the GLA area, meaning eligible individuals can access training at no personal cost. Corporate training is quoted on a project basis. Contact us to check your eligibility.',
+  },
+  {
+    question: 'Where do you deliver training?',
+    answer: 'We deliver across the West Midlands from our bases in Birmingham and Wolverhampton. Virtual training is available UK-wide via Zoom and Microsoft Teams.',
+  },
+  {
+    question: 'How long has Gecko Programmes been operating?',
+    answer: 'We were established in 2009 and have been delivering training and workforce development programmes across the West Midlands for over 15 years.',
+  },
+  {
+    question: 'How do I get started?',
+    answer: 'Browse our qualifications page, pick a course, and submit an enquiry. We will check your funding eligibility and get you enrolled — most learners start within two weeks. Call 07446 985310 for immediate help.',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Training Programmes West Midlands | Gecko Programmes"
+  description="Accredited qualifications and training programmes in the West Midlands since 2009. AAT, NCFE, Highfield, BCS courses. Funding available for eligible British Citizens in the GLA area."
+>
+  <WebSiteSchema />
+  <LocalBusinessSchema />
+  <FAQSchema faqs={homepageFAQs} />
+
+  <!-- Hero -->
+  <Hero
+    heading="Accredited Qualifications, West Midlands"
+    subheading="From AAT accounting qualifications to health and social care diplomas — browse 27+ nationally recognised courses and enrol today. Funding may be available for British Citizens in the GLA area."
+    ctaPrimary={{ text: 'Browse Qualifications', href: '/qualifications' }}
+    ctaSecondary={{ text: 'View All Courses', href: '/services' }}
+    variant="homepage"
+    trustSignals={[
+      'Est. 2009',
+      '225+ Jobs Created',
+      'Erasmus+ Certified',
+      'Funded Places Available',
+    ]}
+  />
+
+  <SectionDivider fillColor="var(--color-neutral-50)" variant="wave" />
+
+  <!-- Why Us -->
+  <WhyUs />
+
+  <SectionDivider fillColor="#ffffff" variant="curve" />
+
+  <!-- Services -->
+  <section class="py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="section-heading font-display text-3xl font-bold text-neutral-900 md:text-4xl lg:text-5xl">
+          Our <span class="gradient-text bg-gradient-to-r from-primary-500 to-accent-500">Services</span>
+        </h2>
+        <p class="mt-4 text-lg text-neutral-600">
+          Comprehensive training and development programmes designed to meet your needs.
+        </p>
+      </div>
+      <div class="services-grid mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {siteConfig.services.map((service, i) => (
+          <ServiceCard
+            name={service.name}
+            slug={service.slug}
+            description={service.shortDescription}
+            featured={i === 0}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <section class="stats-bar relative overflow-hidden bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-500 py-20 lg:py-24" style="clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);">
+    <!-- Noise grain overlay on stats -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay"
+      style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E&quot;); background-repeat: repeat; background-size: 256px 256px;"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
+      <div class="text-center">
+        <div class="stat-number font-display text-5xl font-bold text-white md:text-7xl lg:text-8xl" data-target="15">0</div>
+        <div class="mt-2 h-1 w-16 mx-auto rounded-full bg-white/20 overflow-hidden">
+          <div class="stat-progress-fill h-full w-0 rounded-full bg-accent-500" data-width="100%"></div>
+        </div>
+        <p class="mt-3 text-sm font-medium text-white/70 md:text-base">Years Delivering</p>
+      </div>
+      <div class="text-center">
+        <div class="stat-number font-display text-5xl font-bold text-white md:text-7xl lg:text-8xl" data-target="225">0</div>
+        <div class="mt-2 h-1 w-16 mx-auto rounded-full bg-white/20 overflow-hidden">
+          <div class="stat-progress-fill h-full w-0 rounded-full bg-accent-500" data-width="90%"></div>
+        </div>
+        <p class="mt-3 text-sm font-medium text-white/70 md:text-base">Jobs Created</p>
+      </div>
+      <div class="text-center">
+        <div class="stat-number font-display text-5xl font-bold text-white md:text-7xl lg:text-8xl" data-target="6">0</div>
+        <div class="mt-2 h-1 w-16 mx-auto rounded-full bg-white/20 overflow-hidden">
+          <div class="stat-progress-fill h-full w-0 rounded-full bg-accent-500" data-width="60%"></div>
+        </div>
+        <p class="mt-3 text-sm font-medium text-white/70 md:text-base">College Partners</p>
+      </div>
+      <div class="text-center">
+        <div class="stat-number font-display text-5xl font-bold text-white md:text-7xl lg:text-8xl" data-target="8">0</div>
+        <div class="mt-2 h-1 w-16 mx-auto rounded-full bg-white/20 overflow-hidden">
+          <div class="stat-progress-fill h-full w-0 rounded-full bg-accent-500" data-width="80%"></div>
+        </div>
+        <p class="mt-3 text-sm font-medium text-white/70 md:text-base">Training Services</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <Testimonials />
+
+  <SectionDivider fillColor="var(--color-neutral-50)" variant="wave" />
+
+  <!-- Locations -->
+  <section class="bg-neutral-50 py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="section-heading font-display text-3xl font-bold text-neutral-900 md:text-4xl lg:text-5xl">
+          Where We <span class="gradient-text bg-gradient-to-r from-secondary-500 to-primary-500">Deliver</span>
+        </h2>
+        <p class="mt-4 text-lg text-neutral-600">
+          Serving the West Midlands with training and development programmes.
+        </p>
+      </div>
+      <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {siteConfig.locations.map((location, i) => (
+          <LocationCard
+            city={location.city}
+            state={location.state}
+            slug={location.slug}
+            featured={location.isPrimary}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider fillColor="var(--color-primary-700)" variant="curve" />
+
+  <!-- CTA -->
+  <CTA variant="dramatic" />
+
+  <!-- FAQ -->
+  <FAQ faqs={homepageFAQs} heading="Frequently Asked Questions" />
+
+  <SectionDivider fillColor="var(--color-neutral-900)" variant="wave" />
+</BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Stats count-up animation
+    const statsBar = document.querySelector('.stats-bar');
+    if (statsBar) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Count up numbers
+              document.querySelectorAll('.stat-number').forEach((el) => {
+                const target = parseInt((el as HTMLElement).dataset.target || '0');
+                if (prefersReducedMotion) {
+                  el.textContent = target + '+';
+                  return;
+                }
+
+                let current = 0;
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                const animate = () => {
+                  current += increment;
+                  if (current < target) {
+                    el.textContent = Math.floor(current).toString();
+                    requestAnimationFrame(animate);
+                  } else {
+                    el.textContent = target + '+';
+                  }
+                };
+                requestAnimationFrame(animate);
+              });
+
+              // Animate progress bars
+              if (!prefersReducedMotion) {
+                document.querySelectorAll('.stat-progress-fill').forEach((bar) => {
+                  const el = bar as HTMLElement;
+                  const width = el.dataset.width || '100%';
+                  setTimeout(() => {
+                    el.style.transition = 'width 1.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                    el.style.width = width;
+                  }, 300);
+                });
+              }
+
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+
+      observer.observe(statsBar);
+    }
+
+    // Service cards stagger animation
+    if (!prefersReducedMotion) {
+      const servicesGrid = document.querySelector('.services-grid');
+      if (servicesGrid) {
+        const cardObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const cards = entry.target.querySelectorAll('.service-card');
+                cards.forEach((card, i) => {
+                  const el = card as HTMLElement;
+                  el.style.opacity = '0';
+                  el.style.transform = 'translateY(30px)';
+                  setTimeout(() => {
+                    el.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out';
+                    el.style.transform = 'translateY(0)';
+                    el.style.opacity = '1';
+                  }, i * 100);
+                });
+                cardObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        cardObserver.observe(servicesGrid);
+      }
+    }
+
+    // Section heading word reveal
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('.section-heading').forEach((heading) => {
+        // Skip if already processed
+        if (heading.querySelector('.heading-word')) return;
+
+        const childNodes = Array.from(heading.childNodes);
+        const newContent: string[] = [];
+
+        childNodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const text = node.textContent || '';
+            const words = text.split(/(\s+)/);
+            words.forEach((word) => {
+              if (word.trim()) {
+                newContent.push(`<span class="inline-block overflow-hidden"><span class="heading-word inline-block">${word}</span></span>`);
+              } else if (word) {
+                newContent.push(word);
+              }
+            });
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const el = node as HTMLElement;
+            newContent.push(el.outerHTML);
+          }
+        });
+
+        heading.innerHTML = newContent.join('');
+
+        const headingObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const words = entry.target.querySelectorAll('.heading-word');
+                words.forEach((word, i) => {
+                  const el = word as HTMLElement;
+                  el.style.transform = 'translateY(100%)';
+                  el.style.opacity = '0';
+                  setTimeout(() => {
+                    el.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out';
+                    el.style.transform = 'translateY(0)';
+                    el.style.opacity = '1';
+                  }, i * 60);
+                });
+                headingObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+
+        headingObserver.observe(heading);
+      });
+    }
+  });
+</script>

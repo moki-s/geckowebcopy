@@ -1,0 +1,156 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTA from '../components/CTA.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FAQ from '../components/FAQ.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import LocalBusinessSchema from '../components/schemas/LocalBusinessSchema.astro';
+import FAQSchema from '../components/schemas/FAQSchema.astro';
+import { siteConfig } from '../data/site-config';
+
+interface LocalTestimonial {
+  name: string;
+  quote: string;
+  service?: string;
+}
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  city: string;
+  state: string;
+  slug: string;
+  metaTitle: string;
+  metaDescription: string;
+  heroHeading: string;
+  intro: string;
+  servicesOffered: string[];
+  coverageAreas?: string[];
+  localTestimonials?: LocalTestimonial[];
+  faqs?: FAQItem[];
+  featuredImage: string;
+  featuredImageAlt: string;
+}
+
+const {
+  city,
+  state,
+  slug,
+  metaTitle,
+  metaDescription,
+  heroHeading,
+  intro,
+  servicesOffered,
+  coverageAreas = [],
+  localTestimonials = [],
+  faqs = [],
+  featuredImage,
+  featuredImageAlt,
+} = Astro.props;
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Locations', href: '/locations' },
+  { label: city, href: `/locations/${slug}` },
+];
+
+const offeredServiceData = siteConfig.services.filter((s) =>
+  servicesOffered.includes(s.slug)
+);
+
+const testimonialData = localTestimonials.map((t) => ({
+  ...t,
+  location: city,
+}));
+---
+
+<BaseLayout title={metaTitle} description={metaDescription}>
+  <LocalBusinessSchema city={city} state={state} />
+  {faqs.length > 0 && <FAQSchema faqs={faqs} />}
+
+  <Breadcrumb items={breadcrumbs} />
+
+  <Hero
+    heading={heroHeading}
+    subheading={`Training and workforce development programmes serving ${city} and the surrounding areas.`}
+    image={featuredImage}
+    imageAlt={featuredImageAlt}
+    variant="inner"
+  />
+
+  <!-- City intro -->
+  <section class="py-20 lg:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <p class="text-lg leading-relaxed text-neutral-700">
+        {intro}
+      </p>
+    </div>
+  </section>
+
+  <SectionDivider fillColor="var(--color-neutral-50)" variant="wave" />
+
+  <!-- Services offered in this location -->
+  <section class="bg-neutral-50 py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="section-heading text-center font-display text-3xl font-bold text-neutral-900 md:text-4xl">
+        Services in <span class="gradient-text bg-gradient-to-r from-primary-500 to-secondary-500">{city}</span>
+      </h2>
+      <div class="services-grid mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {offeredServiceData.map((service, i) => (
+          <ServiceCard
+            name={service.name}
+            slug={service.slug}
+            description={service.shortDescription}
+            featured={i === 0}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Coverage areas -->
+  {coverageAreas.length > 0 && (
+    <section class="py-20 lg:py-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <h2 class="section-heading text-center font-display text-3xl font-bold text-neutral-900 md:text-4xl">
+          Areas We <span class="gradient-text bg-gradient-to-r from-accent-500 to-primary-500">Cover</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-center text-neutral-600">
+          We deliver training across {city} and the following surrounding areas.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
+          {coverageAreas.map((area) => (
+            <span class="rounded-full border border-primary-200 bg-primary-50 px-4 py-2 text-sm font-medium text-primary-700">
+              {area}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Local testimonials -->
+  {testimonialData.length > 0 && (
+    <Testimonials testimonials={testimonialData} heading={`Testimonials from ${city}`} />
+  )}
+
+  <!-- FAQ -->
+  {faqs.length > 0 && (
+    <FAQ faqs={faqs} heading={`Frequently Asked Questions — ${city}`} />
+  )}
+
+  <SectionDivider fillColor="var(--color-primary-700)" variant="curve" />
+
+  <!-- CTA -->
+  <CTA
+    heading={`Enrol in ${city} Today`}
+    subheading={`Browse qualifications available in ${city} and enrol today. Funding may be available for British Citizens living in the GLA area.`}
+    variant="dramatic"
+  />
+</BaseLayout>

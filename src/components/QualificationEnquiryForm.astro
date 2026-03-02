@@ -1,0 +1,178 @@
+---
+import { siteConfig } from '../data/site-config';
+
+interface Props {
+  qualificationName: string;
+  level: string;
+  awardingBody: string;
+}
+
+const { qualificationName, level, awardingBody } = Astro.props;
+const formId = 'qual-enquiry-form';
+---
+
+<div class="rounded-2xl border border-primary-100 bg-white p-6 shadow-brand-lg lg:p-8">
+  <div class="mb-6">
+    <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-accent-50 px-3 py-1 text-xs font-semibold text-accent-700">
+      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      Enrol Now — Limited Spaces
+    </div>
+    <h2 class="font-display text-xl font-bold text-neutral-900 lg:text-2xl">
+      Get Enrolled Today
+    </h2>
+    <p class="mt-1 text-sm text-neutral-500">
+      Check funding eligibility and secure your place.
+    </p>
+  </div>
+
+  <form id={formId} class="space-y-4" novalidate>
+    <input name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+    <input type="hidden" name="service" value={`${qualificationName} (${level} — ${awardingBody})`} />
+
+    <div class="form-field relative">
+      <input
+        type="text"
+        name="name"
+        required
+        placeholder=" "
+        class="peer w-full rounded-lg border border-neutral-200 bg-neutral-50 px-4 pt-5 pb-2 text-sm text-neutral-900 transition-all duration-200 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+      />
+      <label class="pointer-events-none absolute top-3.5 left-4 origin-left text-sm text-neutral-400 transition-all duration-200 peer-focus:-translate-y-2 peer-focus:scale-[0.85] peer-focus:text-primary-500 peer-not-placeholder-shown:-translate-y-2 peer-not-placeholder-shown:scale-[0.85]">
+        Full Name *
+      </label>
+      <p class="form-error mt-1 hidden text-xs text-red-500">Please enter your name.</p>
+    </div>
+
+    <div class="form-field relative">
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder=" "
+        class="peer w-full rounded-lg border border-neutral-200 bg-neutral-50 px-4 pt-5 pb-2 text-sm text-neutral-900 transition-all duration-200 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+      />
+      <label class="pointer-events-none absolute top-3.5 left-4 origin-left text-sm text-neutral-400 transition-all duration-200 peer-focus:-translate-y-2 peer-focus:scale-[0.85] peer-focus:text-primary-500 peer-not-placeholder-shown:-translate-y-2 peer-not-placeholder-shown:scale-[0.85]">
+        Email Address *
+      </label>
+      <p class="form-error mt-1 hidden text-xs text-red-500">Please enter a valid email.</p>
+    </div>
+
+    <div class="form-field relative">
+      <input
+        type="tel"
+        name="phone"
+        placeholder=" "
+        class="peer w-full rounded-lg border border-neutral-200 bg-neutral-50 px-4 pt-5 pb-2 text-sm text-neutral-900 transition-all duration-200 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+      />
+      <label class="pointer-events-none absolute top-3.5 left-4 origin-left text-sm text-neutral-400 transition-all duration-200 peer-focus:-translate-y-2 peer-focus:scale-[0.85] peer-focus:text-primary-500 peer-not-placeholder-shown:-translate-y-2 peer-not-placeholder-shown:scale-[0.85]">
+        Phone Number
+      </label>
+    </div>
+
+    <div class="form-field relative">
+      <textarea
+        name="message"
+        required
+        rows={3}
+        placeholder=" "
+        class="peer w-full resize-none rounded-lg border border-neutral-200 bg-neutral-50 px-4 pt-5 pb-2 text-sm text-neutral-900 transition-all duration-200 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+      ></textarea>
+      <label class="pointer-events-none absolute top-3.5 left-4 origin-left text-sm text-neutral-400 transition-all duration-200 peer-focus:-translate-y-2 peer-focus:scale-[0.85] peer-focus:text-primary-500 peer-not-placeholder-shown:-translate-y-2 peer-not-placeholder-shown:scale-[0.85]">
+        Your Message *
+      </label>
+      <p class="form-error mt-1 hidden text-xs text-red-500">Please enter your message.</p>
+    </div>
+
+    <button
+      type="submit"
+      class="btn-shine inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-primary-500 to-primary-600 px-6 py-3.5 text-sm font-semibold text-white shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-brand-lg active:translate-y-0"
+    >
+      <span id={`${formId}-text`}>Check Eligibility & Enrol</span>
+      <svg id={`${formId}-spinner`} class="ml-2 hidden h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </button>
+  </form>
+
+  <div id={`${formId}-success`} class="hidden py-6 text-center">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-50">
+      <svg class="h-8 w-8 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17l-5-5" />
+      </svg>
+    </div>
+    <h3 class="mt-3 text-lg font-bold text-neutral-900">Enrolment Request Received</h3>
+    <p class="mt-1 text-sm text-neutral-600">We'll check your funding eligibility and get back to you within 24 hours with start dates.</p>
+  </div>
+
+  <div id={`${formId}-error`} class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-center">
+    <p class="text-sm text-red-700">Something went wrong. Please call us on <a href={`tel:${siteConfig.phone}`} class="font-semibold underline">{siteConfig.phone}</a>.</p>
+    <button id={`${formId}-retry`} class="mt-2 text-xs font-semibold text-red-600 underline hover:no-underline">Try Again</button>
+  </div>
+
+  <p class="mt-4 text-center text-xs text-neutral-400">
+    Or call us directly: <a href={`tel:${siteConfig.phone}`} class="font-medium text-primary-500 hover:underline">{siteConfig.phone}</a>
+  </p>
+</div>
+
+<script define:vars={{ formId }}>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById(formId);
+    const success = document.getElementById(`${formId}-success`);
+    const error = document.getElementById(`${formId}-error`);
+    const retryBtn = document.getElementById(`${formId}-retry`);
+    const submitText = document.getElementById(`${formId}-text`);
+    const submitSpinner = document.getElementById(`${formId}-spinner`);
+
+    if (!form) return;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      form.querySelectorAll('.form-error').forEach((el) => el.classList.add('hidden'));
+
+      const name = form.querySelector('[name="name"]');
+      const email = form.querySelector('[name="email"]');
+      const message = form.querySelector('[name="message"]');
+
+      let valid = true;
+      if (!name?.value.trim()) { name.closest('.form-field')?.querySelector('.form-error')?.classList.remove('hidden'); valid = false; }
+      if (!email?.value.trim() || !emailRegex.test(email.value)) { email.closest('.form-field')?.querySelector('.form-error')?.classList.remove('hidden'); valid = false; }
+      if (!message?.value.trim()) { message.closest('.form-field')?.querySelector('.form-error')?.classList.remove('hidden'); valid = false; }
+
+      if (!valid) return;
+
+      if (submitText) submitText.textContent = 'Sending...';
+      if (submitSpinner) submitSpinner.classList.remove('hidden');
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('/api/contact', { method: 'POST', body: formData });
+        if (response.ok) {
+          form.classList.add('hidden');
+          if (error) error.classList.add('hidden');
+          if (success) success.classList.remove('hidden');
+        } else {
+          throw new Error('Failed');
+        }
+      } catch {
+        form.classList.add('hidden');
+        if (error) error.classList.remove('hidden');
+      } finally {
+        if (submitText) submitText.textContent = 'Check Eligibility & Enrol';
+        if (submitSpinner) submitSpinner.classList.add('hidden');
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    retryBtn?.addEventListener('click', () => {
+      if (error) error.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  });
+</script>

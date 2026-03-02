@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary - Teal Blue */
+  --color-primary-50: #eef6fa;
+  --color-primary-100: #d4e9f3;
+  --color-primary-200: #a9d3e7;
+  --color-primary-300: #7ebddb;
+  --color-primary-400: #4da1c8;
+  --color-primary-500: #24678d;
+  --color-primary-600: #1d5474;
+  --color-primary-700: #16415a;
+  --color-primary-800: #0f2e41;
+  --color-primary-900: #081b28;
+
+  /* Secondary - Lighter Friendly Blue */
+  --color-secondary-50: #edf7fd;
+  --color-secondary-100: #d2ecfa;
+  --color-secondary-200: #a5d8f5;
+  --color-secondary-300: #6fc0ee;
+  --color-secondary-400: #44ace5;
+  --color-secondary-500: #2d9cdb;
+  --color-secondary-600: #247db0;
+  --color-secondary-700: #1b5e84;
+  --color-secondary-800: #123f59;
+  --color-secondary-900: #09202d;
+
+  /* Accent - Warm Coral */
+  --color-accent-50: #fef5ee;
+  --color-accent-100: #fde8d5;
+  --color-accent-200: #fbd1ab;
+  --color-accent-300: #f5b580;
+  --color-accent-400: #f0a06a;
+  --color-accent-500: #e8985a;
+  --color-accent-600: #c47a3f;
+  --color-accent-700: #9c5e2f;
+  --color-accent-800: #744420;
+  --color-accent-900: #4c2c14;
+
+  /* Neutral */
+  --color-neutral-50: #f9f7f4;
+  --color-neutral-100: #f0ece6;
+  --color-neutral-200: #e0d9cf;
+  --color-neutral-300: #c9bfb1;
+  --color-neutral-400: #a89d8f;
+  --color-neutral-500: #7a7166;
+  --color-neutral-600: #5a544c;
+  --color-neutral-700: #3d3934;
+  --color-neutral-800: #2c3e50;
+  --color-neutral-900: #2c3e50;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Border radius */
+  --radius-4xl: 2rem;
+
+  /* Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+
+  /* Shadows - Brand colored */
+  --shadow-brand-sm: 0 1px 3px rgba(36, 103, 141, 0.12);
+  --shadow-brand: 0 4px 14px rgba(36, 103, 141, 0.15);
+  --shadow-brand-lg: 0 10px 30px rgba(36, 103, 141, 0.2);
+  --shadow-brand-xl: 0 20px 50px rgba(36, 103, 141, 0.25);
+
+  /* Animations */
+  --animate-fade-up: fadeUp 0.6s ease-out forwards;
+  --animate-fade-in: fadeIn 0.4s ease-out forwards;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-draw-check: drawCheck 0.6s ease-out forwards;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes drawCheck {
+    0% {
+      stroke-dashoffset: 100;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+:root {
+  --color-primary-rgb: 36, 103, 141;
+  --color-secondary-rgb: 45, 156, 219;
+  --color-accent-rgb: 232, 152, 90;
+}
+
+/* Global base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-neutral-900);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Button shine effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(100%);
+}
+
+/* Underline link animation */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary-500);
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Glass morphism utility */
+.glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Header default state */
+.site-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Header scroll state */
+.header-scrolled {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.header-scrolled .header-inner {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Section heading animation class */
+.section-heading .heading-word {
+  display: inline-block;
+}
+
+/* Form floating labels */
+.form-field input:focus ~ label,
+.form-field input:not(:placeholder-shown) ~ label,
+.form-field textarea:focus ~ label,
+.form-field textarea:not(:placeholder-shown) ~ label,
+.form-field select:focus ~ label,
+.form-field select:not(:placeholder-shown) ~ label {
+  transform: translateY(-1.25rem) scale(0.85);
+  color: var(--color-primary-500);
+}
+
+/* FAQ accordion */
+.faq-content {
+  overflow: hidden;
+  height: 0;
+}
+
+/* Scroll progress bar */
+.scroll-progress-bar {
+  transition: width 0.05s linear;
+}

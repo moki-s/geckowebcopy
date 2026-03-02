@@ -1,0 +1,78 @@
+---
+import GradientMesh from './GradientMesh.astro';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  buttonText?: string;
+  buttonHref?: string;
+  variant?: 'standard' | 'dramatic';
+}
+
+const {
+  heading = 'Start Your Learning Journey Today',
+  subheading = 'Browse our nationally recognised qualifications and enrol today. Funding may be available for British Citizens in the GLA area.',
+  buttonText = 'Browse Qualifications',
+  buttonHref = '/qualifications',
+  variant = 'standard',
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    'cta-section relative overflow-hidden py-24 lg:py-32',
+    variant === 'dramatic' && 'my-8',
+  ]}
+  style={variant === 'dramatic' ? "clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); padding-top: 8rem; padding-bottom: 8rem;" : ""}
+>
+  <!-- Multi-stop gradient background -->
+  <div class="cta-bg absolute inset-0 bg-gradient-to-br from-primary-700 via-primary-500 to-secondary-500"></div>
+
+  <!-- Noise grain overlay -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay"
+    style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E&quot;); background-repeat: repeat; background-size: 256px 256px;"
+    aria-hidden="true"
+  ></div>
+
+  <GradientMesh variant="cta" />
+
+  <!-- Decorative rotating circles -->
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute top-1/2 left-1/2 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" style="animation: spin 20s linear infinite;"></div>
+    <div class="absolute top-1/2 left-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.06]" style="animation: spin 30s linear infinite reverse;"></div>
+    <div class="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.04]" style="animation: spin 40s linear infinite;"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <h2 class="font-display text-4xl font-bold text-white md:text-5xl lg:text-6xl">
+      {heading}
+    </h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
+      {subheading}
+    </p>
+    <div class="mt-10">
+      <a
+        href={buttonHref}
+        class="btn-shine inline-flex items-center rounded-xl bg-white px-8 py-4 text-lg font-semibold text-primary-600 shadow-brand-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-brand-xl active:translate-y-0"
+      >
+        {buttonText}
+        <svg class="ml-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      @keyframes spin {
+        from, to { transform: translate(-50%, -50%) rotate(0deg); }
+      }
+    }
+  </style>
+</section>

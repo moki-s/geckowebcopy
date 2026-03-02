@@ -1,0 +1,223 @@
+---
+import GradientMesh from './GradientMesh.astro';
+
+interface Props {
+  heading: string;
+  subheading: string;
+  ctaPrimary?: { text: string; href: string };
+  ctaSecondary?: { text: string; href: string };
+  image?: string;
+  imageAlt?: string;
+  variant?: 'homepage' | 'inner';
+  trustSignals?: string[];
+}
+
+const {
+  heading,
+  subheading,
+  ctaPrimary,
+  ctaSecondary,
+  image,
+  imageAlt = '',
+  variant = 'inner',
+  trustSignals = [],
+} = Astro.props;
+---
+
+{variant === 'homepage' ? (
+  <section class="relative min-h-[90vh] overflow-hidden bg-white">
+    <GradientMesh variant="hero" />
+
+    <!-- Branded accent shape decoration -->
+    <div class="pointer-events-none absolute top-20 right-10 hidden opacity-[0.06] lg:block" aria-hidden="true">
+      <div class="h-80 w-80 rotate-12 rounded-4xl border-[3px] border-primary-500"></div>
+    </div>
+
+    <div class="relative mx-auto flex max-w-7xl flex-col items-center gap-12 px-4 pt-32 pb-20 sm:px-6 lg:flex-row lg:gap-16 lg:px-8 lg:pt-40 lg:pb-28">
+      <!-- Left column: content (55-60%) -->
+      <div class="flex-1 text-center lg:text-left" style="flex-basis: 58%;">
+        <h1 class="hero-heading font-display text-5xl leading-[1.1] font-bold tracking-tight text-neutral-900 md:text-6xl lg:text-7xl">
+          {heading}
+        </h1>
+        <p class="hero-subheading mt-6 max-w-xl text-lg leading-relaxed text-neutral-600 md:text-xl lg:mx-0 mx-auto">
+          {subheading}
+        </p>
+
+        {(ctaPrimary || ctaSecondary) && (
+          <div class="hero-ctas mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start justify-center">
+            {ctaPrimary && (
+              <a
+                href={ctaPrimary.href}
+                class="btn-shine inline-flex items-center rounded-xl bg-gradient-to-r from-primary-500 to-primary-600 px-8 py-4 text-lg font-semibold text-white shadow-brand-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-brand-xl active:translate-y-0 active:shadow-brand"
+              >
+                {ctaPrimary.text}
+                <svg class="ml-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            )}
+            {ctaSecondary && (
+              <a
+                href={ctaSecondary.href}
+                class="group relative inline-flex items-center overflow-hidden rounded-xl border-2 border-primary-500 px-8 py-4 text-lg font-semibold text-primary-500 transition-all duration-300 hover:text-white"
+              >
+                <span class="absolute inset-0 origin-left scale-x-0 bg-primary-500 transition-transform duration-300 group-hover:scale-x-100"></span>
+                <span class="relative">{ctaSecondary.text}</span>
+              </a>
+            )}
+          </div>
+        )}
+
+        {trustSignals.length > 0 && (
+          <div class="hero-trust mt-10 flex flex-wrap items-center justify-center gap-0 lg:justify-start">
+            {trustSignals.map((signal, i) => (
+              <span class:list={[
+                'px-4 py-2 text-sm font-medium text-neutral-500',
+                i > 0 && 'border-l border-neutral-300'
+              ]}>
+                {signal}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Right column: image (40-45%) -->
+      <div class="relative flex-1 lg:flex-none" style="flex-basis: 42%;">
+        <!-- Decorative accent shape behind image -->
+        <div class="pointer-events-none absolute -top-6 -right-6 hidden h-full w-full rotate-3 rounded-3xl bg-gradient-to-br from-primary-100 to-accent-100 lg:block" aria-hidden="true"></div>
+
+        <div class="relative overflow-hidden rounded-3xl shadow-brand-xl">
+          <div class="absolute inset-0 animate-pulse rounded-3xl bg-neutral-200" id="hero-skeleton"></div>
+          {image ? (
+            <img
+              src={image}
+              alt={imageAlt}
+              width={720}
+              height={540}
+              loading="eager"
+              fetchpriority="high"
+              class="relative z-10 aspect-[4/3] h-auto w-full object-cover"
+              onload="const s=document.getElementById('hero-skeleton');if(s)s.style.display='none';"
+            />
+          ) : (
+            <div class="relative z-10 flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-primary-100 to-primary-200">
+              <div class="text-center">
+                <div class="mx-auto h-16 w-16 rounded-2xl bg-primary-500/20 p-3">
+                  <svg class="h-full w-full text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5a2.25 2.25 0 002.25-2.25V5.25a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v13.5a2.25 2.25 0 002.25 2.25z" />
+                  </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium text-primary-600">Hero Image</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="relative min-h-[50vh] overflow-hidden bg-neutral-900 md:min-h-[60vh]">
+    <GradientMesh variant="hero" />
+
+    {image && (
+      <div class="absolute inset-0">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1920}
+          height={800}
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full object-cover"
+          style="animation: kenBurns 10s ease-out forwards;"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-900/90 via-neutral-900/50 to-neutral-900/30"></div>
+      </div>
+    )}
+
+    {!image && (
+      <div class="absolute inset-0 bg-gradient-to-br from-primary-800 via-primary-700 to-neutral-900"></div>
+    )}
+
+    <div class="relative mx-auto flex max-w-7xl flex-col justify-end px-4 pt-32 pb-16 sm:px-6 md:pb-20 lg:px-8">
+      <h1 class="hero-heading font-display text-4xl leading-[1.15] font-bold text-white md:text-5xl lg:text-6xl">
+        {heading}
+      </h1>
+      <p class="hero-subheading mt-4 max-w-2xl text-lg text-neutral-300 md:text-xl">
+        {subheading}
+      </p>
+    </div>
+
+    <style>
+      @keyframes kenBurns {
+        0% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @keyframes kenBurns {
+          0%, 100% { transform: scale(1); }
+        }
+      }
+    </style>
+  </section>
+)}
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const heroHeading = document.querySelector('.hero-heading');
+    if (!heroHeading || !heroHeading.textContent) return;
+
+    const words = heroHeading.textContent.trim().split(/\s+/);
+    heroHeading.innerHTML = words.map((word) =>
+      `<span class="inline-block overflow-hidden"><span class="hero-word inline-block" style="transform: translateY(100%); opacity: 0;">${word}</span></span>`
+    ).join(' ');
+
+    const heroWords = heroHeading.querySelectorAll('.hero-word');
+    const subheading = document.querySelector('.hero-subheading') as HTMLElement | null;
+    const ctas = document.querySelector('.hero-ctas') as HTMLElement | null;
+    const trust = document.querySelector('.hero-trust') as HTMLElement | null;
+
+    if (subheading) { subheading.style.opacity = '0'; subheading.style.transform = 'translateY(30px)'; }
+    if (ctas) { ctas.style.opacity = '0'; ctas.style.transform = 'translateY(20px)'; }
+    if (trust) { trust.style.opacity = '0'; trust.style.transform = 'translateY(20px)'; }
+
+    let delay = 0;
+    heroWords.forEach((word, i) => {
+      const el = word as HTMLElement;
+      setTimeout(() => {
+        el.style.transition = 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+        el.style.transform = 'translateY(0)';
+        el.style.opacity = '1';
+      }, 100 + i * 80);
+      delay = 100 + i * 80;
+    });
+
+    if (subheading) {
+      setTimeout(() => {
+        subheading.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out';
+        subheading.style.transform = 'translateY(0)';
+        subheading.style.opacity = '1';
+      }, delay + 200);
+    }
+
+    if (ctas) {
+      setTimeout(() => {
+        ctas.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out';
+        ctas.style.transform = 'translateY(0)';
+        ctas.style.opacity = '1';
+      }, delay + 400);
+    }
+
+    if (trust) {
+      setTimeout(() => {
+        trust.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out';
+        trust.style.transform = 'translateY(0)';
+        trust.style.opacity = '1';
+      }, delay + 550);
+    }
+  });
+</script>

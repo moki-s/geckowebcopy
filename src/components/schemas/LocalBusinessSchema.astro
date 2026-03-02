@@ -1,0 +1,48 @@
+---
+import { siteConfig } from '../../data/site-config';
+
+interface Props {
+  city?: string;
+  state?: string;
+}
+
+const { city, state } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'EducationalOrganization'],
+  name: siteConfig.name,
+  url: siteConfig.url,
+  telephone: siteConfig.phone,
+  email: siteConfig.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.address.street,
+    addressLocality: city || siteConfig.address.city,
+    addressRegion: state || siteConfig.address.state,
+    postalCode: siteConfig.address.zip,
+    addressCountry: siteConfig.address.country,
+  },
+  foundingDate: String(siteConfig.established),
+  description: siteConfig.description,
+  openingHoursSpecification: siteConfig.hours.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.day,
+    opens: h.open,
+    closes: h.close,
+  })),
+  areaServed: siteConfig.locations.map((loc) => ({
+    '@type': 'City',
+    name: loc.city,
+  })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5',
+    reviewCount: String(siteConfig.testimonials.length),
+    bestRating: '5',
+    worstRating: '1',
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

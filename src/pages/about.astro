@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CTA from '../components/CTA.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { siteConfig } from '../data/site-config';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+];
+
+const values = [
+  {
+    title: 'Community-First',
+    description: 'Everything we do starts with the communities we serve. Their needs shape our programmes, their success is our success.',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />',
+  },
+  {
+    title: 'Excellence in Delivery',
+    description: 'We never settle for good enough. Every programme is designed and delivered to the highest professional standards.',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />',
+  },
+  {
+    title: 'Inclusive & Accessible',
+    description: 'Training should be available to everyone. We remove barriers through funded programmes and flexible delivery methods.',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />',
+  },
+  {
+    title: 'Innovation & Adaptability',
+    description: 'From virtual delivery to international Erasmus+ projects, we continuously evolve to meet changing needs.',
+    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />',
+  },
+];
+---
+
+<BaseLayout
+  title="About Gecko Programmes | Training Provider West Midlands"
+  description="Gecko Programmes has delivered government-funded and corporate training across the West Midlands since 2009. Meet the team behind 225+ jobs created."
+>
+  <Breadcrumb items={breadcrumbs} />
+
+  <Hero
+    heading="Training Provider Since 2009"
+    subheading="Gecko Programmes Limited was built on a simple belief: training should lead to real outcomes, not just certificates. From our base in Birmingham, we have spent over 15 years proving that principle across the West Midlands."
+    variant="inner"
+  />
+
+  <!-- Origin story -->
+  <section class="py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+        <div>
+          <h2 class="section-heading font-display text-3xl font-bold text-neutral-900 md:text-4xl">
+            Our <span class="gradient-text bg-gradient-to-r from-primary-500 to-accent-500">Story</span>
+          </h2>
+          <div class="mt-6 space-y-4 text-lg leading-relaxed text-neutral-600">
+            <p>
+              <strong>Founded to fill a gap.</strong> In 2009, Gecko Programmes Limited was established in Birmingham with a clear mission: deliver training and development programmes that create genuine employment outcomes in the West Midlands. At a time when government-funded training often prioritised throughput over quality, Gecko Programmes took a different approach — smaller cohorts, employer-informed curricula, and relentless focus on whether learners actually got into work.
+            </p>
+            <p>
+              <strong>The Future Jobs Fund proved the model.</strong> When the government launched the Future Jobs Fund to combat youth unemployment, Gecko Programmes became a delivery partner and created over 225 jobs across the West Midlands. That programme demonstrated what we already knew: when training is designed around actual employer needs and delivered with genuine support, people get hired and stay hired.
+            </p>
+            <p>
+              <strong>From local delivery to international reach.</strong> Over the following years, we expanded into Erasmus+ project management and adult education mobilities, giving West Midlands learners access to international work experience. We became certified Erasmus+ practitioners, managing funding applications, partner networks across Europe, and placement logistics.
+            </p>
+            <p>
+              Today, we lead a consortium of 6 UK colleges for European projects and continue to serve the communities that have been at the heart of our work from day one. <a href="/contact" class="font-semibold text-primary-500 transition-colors hover:text-primary-600">Get in touch</a> to learn how our <a href="/services" class="font-semibold text-primary-500 transition-colors hover:text-primary-600">training services</a> can help you.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <!-- Decorative accent shape -->
+          <div class="pointer-events-none absolute -top-4 -right-4 hidden h-full w-full rotate-2 rounded-3xl bg-gradient-to-br from-primary-50 to-accent-50 lg:block" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-100 to-primary-200 shadow-brand-lg">
+            <div class="flex aspect-[4/3] items-center justify-center p-12">
+              <div class="text-center">
+                <span class="font-display text-8xl font-bold text-primary-500">2009</span>
+                <p class="mt-2 text-lg font-medium text-primary-700">Established</p>
+                <p class="mt-1 text-neutral-600">Birmingham, West Midlands</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider fillColor="var(--color-neutral-50)" variant="wave" />
+
+  <!-- Mission & values -->
+  <section class="bg-neutral-50 py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="section-heading font-display text-3xl font-bold text-neutral-900 md:text-4xl">
+          Our <span class="gradient-text bg-gradient-to-r from-primary-500 to-secondary-500">Values</span>
+        </h2>
+        <p class="mt-4 text-lg text-neutral-600">
+          {siteConfig.tagline} — these three words guide everything we do.
+        </p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {values.map((value, index) => (
+          <div class="relative rounded-2xl border border-white/40 bg-white/80 p-8 shadow-brand-sm backdrop-blur-sm transition-all duration-300 hover:shadow-brand">
+            <span class="pointer-events-none absolute top-4 right-6 font-display text-7xl font-bold text-primary-50" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div class="relative mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 shadow-brand">
+              <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" set:html={value.icon} />
+            </div>
+            <h3 class="relative text-xl font-bold text-neutral-900">{value.title}</h3>
+            <p class="relative mt-3 leading-relaxed text-neutral-600">{value.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider fillColor="#ffffff" variant="curve" />
+
+  <!-- Achievements -->
+  <section class="py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="section-heading font-display text-3xl font-bold text-neutral-900 md:text-4xl">
+          Credentials & <span class="gradient-text bg-gradient-to-r from-accent-500 to-primary-500">Achievements</span>
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-neutral-100 bg-white p-8 text-center shadow-brand-sm">
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50">
+            <svg class="h-8 w-8 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-neutral-900">Erasmus+ Certified</h3>
+          <p class="mt-2 text-sm text-neutral-600">Certified project management expertise for European education programmes.</p>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-100 bg-white p-8 text-center shadow-brand-sm">
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-50">
+            <svg class="h-8 w-8 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-neutral-900">225+ Job Placements</h3>
+          <p class="mt-2 text-sm text-neutral-600">Proven track record through the Future Jobs Fund programme.</p>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-100 bg-white p-8 text-center shadow-brand-sm">
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary-50">
+            <svg class="h-8 w-8 text-secondary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-neutral-900">6 College Consortium</h3>
+          <p class="mt-2 text-sm text-neutral-600">Leading a consortium of UK colleges for international education projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider fillColor="var(--color-primary-700)" variant="wave" />
+
+  <CTA
+    heading="Want to Work With Us?"
+    subheading="Whether you represent a business, community organisation, or are an individual looking to grow, we would love to hear from you."
+    variant="dramatic"
+  />
+</BaseLayout>

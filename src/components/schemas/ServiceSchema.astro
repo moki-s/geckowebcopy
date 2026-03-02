@@ -1,0 +1,31 @@
+---
+import { siteConfig } from '../../data/site-config';
+
+interface Props {
+  name: string;
+  description: string;
+  slug: string;
+}
+
+const { name, description, slug } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  url: `${siteConfig.url}/services/${slug}`,
+  serviceType: name,
+  provider: {
+    '@type': 'EducationalOrganization',
+    name: siteConfig.name,
+    url: siteConfig.url,
+  },
+  areaServed: siteConfig.locations.map((loc) => ({
+    '@type': 'City',
+    name: loc.city,
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

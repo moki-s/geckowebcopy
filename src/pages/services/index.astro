@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CTA from '../../components/CTA.astro';
+import SectionDivider from '../../components/SectionDivider.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { siteConfig } from '../../data/site-config';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+];
+---
+
+<BaseLayout
+  title="Training Services West Midlands | Gecko Programmes"
+  description="Eight training services from Gecko Programmes: corporate, funded skills, workforce development, virtual, Erasmus+, and community courses. Explore now."
+>
+  <Breadcrumb items={breadcrumbs} />
+
+  <Hero
+    heading="Training Services That Deliver"
+    subheading="Eight distinct training programmes — each designed to meet a specific need, whether you are an employer building capability, an individual seeking employment, or an organisation accessing international funding."
+    variant="inner"
+  />
+
+  <section class="py-24 lg:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="section-heading font-display text-3xl font-bold text-neutral-900 md:text-4xl">
+          Training & Development <span class="gradient-text bg-gradient-to-r from-primary-500 to-accent-500">Programmes</span>
+        </h2>
+        <p class="mt-4 text-lg text-neutral-600">
+          From government-funded programmes to bespoke corporate training, we have the right solution for you.
+        </p>
+      </div>
+
+      <div class="services-grid mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {siteConfig.services.map((service, i) => (
+          <ServiceCard
+            name={service.name}
+            slug={service.slug}
+            description={service.shortDescription}
+            featured={i === 0}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider fillColor="var(--color-primary-700)" variant="wave" />
+
+  <CTA
+    heading="Not Sure Which Course Is Right?"
+    subheading="Browse our qualifications or call us — we will help you find the right course and check your funding eligibility."
+    variant="dramatic"
+  />
+</BaseLayout>

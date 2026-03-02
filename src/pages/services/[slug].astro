@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.data.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { data } = service;
+---
+
+<ServiceLayout
+  title={data.title}
+  slug={data.slug}
+  metaTitle={data.metaTitle}
+  metaDescription={data.metaDescription}
+  heroHeading={data.heroHeading}
+  heroSubheading={data.heroSubheading}
+  shortDescription={data.shortDescription}
+  longDescription={data.longDescription}
+  benefits={data.benefits}
+  process={data.process}
+  faqs={data.faqs}
+  featuredImage={data.featuredImage}
+  featuredImageAlt={data.featuredImageAlt}
+  relatedServices={data.relatedServices}
+/>

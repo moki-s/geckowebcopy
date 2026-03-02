@@ -1,0 +1,56 @@
+---
+// PageTransition: Brand-colored full-screen overlay for page transitions.
+// Include once in BaseLayout.astro.
+---
+
+<div
+  id="page-transition"
+  class="pointer-events-none fixed inset-0 z-[60] origin-right bg-gradient-to-r from-primary-600 to-primary-500"
+  style="transform: scaleX(0);"
+  aria-hidden="true"
+></div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const el = document.getElementById('page-transition');
+    if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      el.style.transform = 'scaleX(0)';
+      return;
+    }
+
+    // Animate overlay out on page load
+    el.style.transformOrigin = 'right';
+    el.style.transform = 'scaleX(1)';
+
+    requestAnimationFrame(() => {
+      el.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+      el.style.transform = 'scaleX(0)';
+    });
+  });
+
+  document.addEventListener('astro:before-swap', () => {
+    const el = document.getElementById('page-transition');
+    if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) return;
+
+    el.style.transition = 'none';
+    el.style.transformOrigin = 'left';
+    el.style.transform = 'scaleX(0)';
+
+    requestAnimationFrame(() => {
+      el.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+      el.style.transform = 'scaleX(1)';
+    });
+  });
+</script>

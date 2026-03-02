@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import LocationLayout from '../../layouts/LocationLayout.astro';
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return locations.map((location) => ({
+    params: { slug: location.data.slug },
+    props: { location },
+  }));
+}
+
+const { location } = Astro.props;
+const { data } = location;
+---
+
+<LocationLayout
+  city={data.city}
+  state={data.state}
+  slug={data.slug}
+  metaTitle={data.metaTitle}
+  metaDescription={data.metaDescription}
+  heroHeading={data.heroHeading}
+  intro={data.intro}
+  servicesOffered={data.servicesOffered}
+  coverageAreas={data.coverageAreas}
+  localTestimonials={data.localTestimonials}
+  faqs={data.faqs}
+  featuredImage={data.featuredImage}
+  featuredImageAlt={data.featuredImageAlt}
+/>
